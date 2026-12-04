@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="/spicerack-web.decks.pro/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="RCQ Locator: the qualifier calendar for the Benelux and western Germany. Every Magic RCQ in the Netherlands, Belgium, Luxembourg and western Germany, on a list and a map. Free. Not affiliated with any game publisher.">
+  <meta name="theme-color" content="#0F2340">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="RCQ Locator">
+  <link rel="apple-touch-icon" href="icons/Icon-maskable-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>RCQ Locator · decks.pro</title>
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Loading splash: shown until Flutter draws its first frame. Day paint,
+       the favicon mark and one quiet line; no motion. -->
+  <style>
+    html, body { margin: 0; background: #FFFFFF; }
+    #splash {
+      position: fixed; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 16px;
+      font: 600 16px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif;
+      color: #0F2340; transition: opacity 200ms ease-out;
+    }
+    #splash::before {
+      content: ''; position: fixed; top: 0; left: 0; right: 0; height: 56px;
+      background: #0F2340;
+    }
+    #splash img { width: 72px; height: 72px; }
+    #splash.gone { opacity: 0; pointer-events: none; }
+    @media (prefers-reduced-motion: reduce) { #splash { transition: none; } }
+  </style>
+</head>
+<body>
+  <div id="splash" role="status">
+    <img src="favicon.png" alt="">
+    <span>Loading RCQ Locator</span>
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var splash = document.getElementById('splash');
+      if (!splash) return;
+      splash.classList.add('gone');
+      setTimeout(function () { splash.remove(); }, 250);
+    });
+  </script>
+  <!--
+    You can customize the "flutter_bootstrap.js" script.
+    This is useful to provide a custom configuration to the Flutter loader
+    or to give the user feedback during the initialization process.
+
+    For more details:
+    * https://docs.flutter.dev/platform-integration/web/initialization
+  -->
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
